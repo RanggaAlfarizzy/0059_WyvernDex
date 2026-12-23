@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">WyvernDex</string>
+
+    <!-- Navigasi Utama (Sesuai Role SRS) -->
+    <string name="nav_monsters">Monster</string>
+    <string name="nav_series">Seri Game</string>
+    <string name="nav_loadouts">Loadout</string>
+    <string name="nav_hunt_logs">Jurnal</string>
+    <string name="nav_users">Pengguna</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Autentikasi -->
+    <string name="login_title">Masuk ke WyvernDex</string>
+    <string name="register_title">Daftar Akun Hunter</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="btn_logout">Keluar</string>
+
+    <!-- Aksi Umum & Dialog -->
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_retry">Coba Lagi</string>
+    <string name="search_hint">Cari…</string>
+    <string name="delete_confirm_title">Konfirmasi Hapus</string>
+    <string name="delete_confirm_message">Apakah Anda yakin ingin menghapus data ini?</string>
+
+    <!-- Penyimpanan File Lokal -->
+    <string name="btn_pick_proof_photo">Pilih Foto Bukti</string>
+    <string name="btn_export_report">Ekspor Rekap ke File Lokal</string>
+    <string name="btn_read_report">Baca File Rekap</string>
 </resources>
