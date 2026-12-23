@@ -1,4 +1,8 @@
-package com.example.wyverndex.data.model
+package com.example.wyverndex.model
+
+data class BasicResponse(
+    val message: String? = null
+)
 
 data class LoginRequest(
     val email: String,

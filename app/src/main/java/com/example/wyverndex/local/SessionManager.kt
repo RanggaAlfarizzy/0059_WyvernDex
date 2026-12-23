@@ -1,4 +1,4 @@
-package com.example.wyverndex.data.local
+package com.example.wyverndex.local
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit

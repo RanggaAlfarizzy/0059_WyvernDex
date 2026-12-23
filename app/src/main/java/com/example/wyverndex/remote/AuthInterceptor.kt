@@ -1,6 +1,6 @@
-package com.example.wyverndex.data.remote
+package com.example.wyverndex.remote
 
-import com.example.wyverndex.data.local.SessionManager
+import com.example.wyverndex.local.SessionManager
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response

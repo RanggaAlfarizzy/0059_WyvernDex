@@ -1,4 +1,4 @@
-package com.example.wyverndex.data.model
+package com.example.wyverndex.model
 
 data class GameSeriesDto(
     val id: Int,
