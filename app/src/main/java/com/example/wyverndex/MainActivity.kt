@@ -4,44 +4,39 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.viewModels
+import com.example.wyverndex.local.SessionManager
+import com.example.wyverndex.navigation.WyvernDexNavGraph
 import com.example.wyverndex.ui.theme.WyvernDexTheme
+import com.example.wyverndex.viewmodel.*
 
 class MainActivity : ComponentActivity() {
+
+    private val authViewModel: AuthViewModel by viewModels()
+    private val monsterViewModel: MonsterViewModel by viewModels()
+    private val seriesViewModel: SeriesViewModel by viewModels()
+    private val loadoutViewModel: LoadoutViewModel by viewModels()
+    private val huntLogViewModel: HuntLogViewModel by viewModels()
+    private val userViewModel: UserViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val sessionManager = SessionManager(applicationContext)
+
         setContent {
             WyvernDexTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                WyvernDexNavGraph(
+                    sessionManager = sessionManager,
+                    authViewModel = authViewModel,
+                    monsterViewModel = monsterViewModel,
+                    seriesViewModel = seriesViewModel,
+                    loadoutViewModel = loadoutViewModel,
+                    huntLogViewModel = huntLogViewModel,
+                    userViewModel = userViewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    WyvernDexTheme {
-        Greeting("Android")
     }
 }
