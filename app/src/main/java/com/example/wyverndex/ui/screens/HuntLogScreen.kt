@@ -30,6 +30,8 @@ import com.example.wyverndex.ui.components.*
 import com.example.wyverndex.ui.theme.*
 import com.example.wyverndex.viewmodel.HuntLogViewModel
 import java.io.File
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,9 +85,7 @@ fun HuntLogScreen(
                     ) {
                         OutlinedButton(
                             onClick = {
-                                if (uiState.huntLogs.isEmpty()) {
-                                    // Snackbar message via scope
-                                } else {
+                                if (uiState.huntLogs.isNotEmpty()) {
                                     LocalFileHelper.exportHuntLogsToTxt(context, uiState.huntLogs)
                                 }
                             },
@@ -341,7 +341,7 @@ fun HuntLogFormSheet(
 
     var selectedMonsterId by remember { mutableStateOf(log?.monster_id ?: monsters.firstOrNull()?.id ?: 1) }
     var weaponUsed by remember { mutableStateOf(log?.weapon_used ?: "Great Sword") }
-    var clearTime by remember { mutableStateOf(log?.clear_time ?: "15:00") }
+    var clearTime by remember { mutableStateOf(log?.clear_time ?: "") }
     var huntStatus by remember { mutableStateOf(log?.hunt_status ?: "SLAYED") }
     var strategyNotes by remember { mutableStateOf(log?.strategy_notes ?: "") }
     var localProofImagePath by remember { mutableStateOf(log?.local_proof_image_path ?: "") }
@@ -362,7 +362,7 @@ fun HuntLogFormSheet(
     }
 
     val sheetState = rememberModalBottomSheetState()
-    val timeRegex = Regex("^\\d{2}:\\d{2}$")
+    val timeRegex = Regex("^(?:[0-4]\\d:[0-5]\\d|50:00)$")
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -431,16 +431,30 @@ fun HuntLogFormSheet(
 
             OutlinedTextField(
                 value = clearTime,
-                onValueChange = { clearTime = it },
+                onValueChange = { input ->
+                    // Ambil angka saja, maksimal 4 digit (MMSS)
+                    val digits = input.filter { it.isDigit() }.take(4)
+                    // Otomatis format menjadi MM:SS jika digit lebih dari 2
+                    clearTime = if (digits.length > 2) {
+                        "${digits.substring(0, 2)}:${digits.substring(2)}"
+                    } else {
+                        digits
+                    }
+                },
                 label = { Text("Waktu Berburu / Clear Time (MM:SS)") },
+                placeholder = { Text("00:00 (maks. 50:00)") },
                 singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = WyvernGold,
                     unfocusedBorderColor = TextMuted,
                     focusedLabelColor = WyvernGold,
                     unfocusedLabelColor = TextMuted,
                     focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
+                    unfocusedTextColor = TextWhite,
+                    focusedPlaceholderColor = TextMuted,
+                    unfocusedPlaceholderColor = TextMuted,
+                    cursorColor = WyvernGold
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -526,12 +540,13 @@ fun HuntLogFormSheet(
 
             Button(
                 onClick = {
-                    if (weaponUsed.isBlank() || clearTime.isBlank() || huntStatus.isBlank()) {
+                    val trimmedTime = clearTime.trim()
+                    if (weaponUsed.isBlank() || trimmedTime.isBlank() || huntStatus.isBlank()) {
                         validationError = "Semua field wajib diisi"
                         return@Button
                     }
-                    if (!timeRegex.matches(clearTime)) {
-                        validationError = "Format clear time harus MM:SS (Cth: 15:30)"
+                    if (!timeRegex.matches(trimmedTime)) {
+                        validationError = "Format waktu harus MM:SS (maksimal 50:00)"
                         return@Button
                     }
 
@@ -539,7 +554,7 @@ fun HuntLogFormSheet(
                         HuntLogRequest(
                             monster_id = selectedMonsterId,
                             weapon_used = weaponUsed.trim(),
-                            clear_time = clearTime.trim(),
+                            clear_time = trimmedTime,
                             hunt_status = huntStatus.trim(),
                             strategy_notes = strategyNotes.trim().ifBlank { null },
                             local_proof_image_path = localProofImagePath.trim().ifBlank { null }
