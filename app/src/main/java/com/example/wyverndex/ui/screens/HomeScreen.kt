@@ -311,6 +311,46 @@ fun MonsterFormSheet(
     var validationError by remember { mutableStateOf<String?>(null) }
 
     var expandedSeriesDropdown by remember { mutableStateOf(false) }
+    var expandedSpeciesDropdown by remember { mutableStateOf(false) }
+    var expandedHabitatDropdown by remember { mutableStateOf(false) }
+
+    val selectedSeriesTitle = seriesList.find { it.id == selectedSeriesId }?.title.orEmpty()
+    val habitatOptions = remember(selectedSeriesTitle) {
+        when {
+            selectedSeriesTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands")
+            selectedSeriesTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle")
+            selectedSeriesTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria")
+            else -> listOf(
+                "Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands",
+                "Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle",
+                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria"
+            )
+        }
+    }
+
+    LaunchedEffect(selectedSeriesId) {
+        val currentTitle = seriesList.find { it.id == selectedSeriesId }?.title.orEmpty()
+        val newOptions = when {
+            currentTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands")
+            currentTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle")
+            currentTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria")
+            else -> listOf(
+                "Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands",
+                "Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle",
+                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria"
+            )
+        }
+        if (habitat !in newOptions) {
+            habitat = newOptions.firstOrNull() ?: ""
+        }
+    }
+
+    val speciesOptions = listOf(
+        "Flying Wyvern", "Fanged Wyvern", "Brute Wyvern", "Bird Wyvern",
+        "Piscine Wyvern", "Leviathan", "Fanged Beast", "Elder Dragon",
+        "Carapaceon", "Temnoceran", "Amphibian", "Snake Wyvern",
+        "Cephalopod", "Construct"
+    )
 
     val sheetState = rememberModalBottomSheetState()
 
@@ -388,21 +428,40 @@ fun MonsterFormSheet(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
-                value = speciesType,
-                onValueChange = { speciesType = it },
-                label = { Text("Tipe Spesies (Cth: Flying Wyvern)") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = WyvernGold,
-                    unfocusedBorderColor = TextMuted,
-                    focusedLabelColor = WyvernGold,
-                    unfocusedLabelColor = TextMuted,
-                    focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
-                ),
-                modifier = Modifier.fillMaxWidth()
-            )
+            ExposedDropdownMenuBox(
+                expanded = expandedSpeciesDropdown,
+                onExpandedChange = { expandedSpeciesDropdown = !expandedSpeciesDropdown }
+            ) {
+                OutlinedTextField(
+                    value = speciesType.ifBlank { "Pilih Tipe Spesies" },
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Tipe Spesies") },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = WyvernGold,
+                        unfocusedBorderColor = TextMuted,
+                        focusedLabelColor = WyvernGold,
+                        unfocusedLabelColor = TextMuted,
+                        focusedTextColor = TextWhite,
+                        unfocusedTextColor = TextWhite
+                    ),
+                    modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                )
+                ExposedDropdownMenu(
+                    expanded = expandedSpeciesDropdown,
+                    onDismissRequest = { expandedSpeciesDropdown = false }
+                ) {
+                    speciesOptions.forEach { species ->
+                        DropdownMenuItem(
+                            text = { Text(species) },
+                            onClick = {
+                                speciesType = species
+                                expandedSpeciesDropdown = false
+                            }
+                        )
+                    }
+                }
+            }
 
             OutlinedTextField(
                 value = elementWeakness,
@@ -436,25 +495,44 @@ fun MonsterFormSheet(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
-                value = habitat,
-                onValueChange = { habitat = it },
-                label = { Text("Habitat (Cth: Ancient Forest)") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = WyvernGold,
-                    unfocusedBorderColor = TextMuted,
-                    focusedLabelColor = WyvernGold,
-                    unfocusedLabelColor = TextMuted,
-                    focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
-                ),
-                modifier = Modifier.fillMaxWidth()
-            )
+            ExposedDropdownMenuBox(
+                expanded = expandedHabitatDropdown,
+                onExpandedChange = { expandedHabitatDropdown = !expandedHabitatDropdown }
+            ) {
+                OutlinedTextField(
+                    value = habitat.ifBlank { "Pilih Habitat" },
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Habitat") },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = WyvernGold,
+                        unfocusedBorderColor = TextMuted,
+                        focusedLabelColor = WyvernGold,
+                        unfocusedLabelColor = TextMuted,
+                        focusedTextColor = TextWhite,
+                        unfocusedTextColor = TextWhite
+                    ),
+                    modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                )
+                ExposedDropdownMenu(
+                    expanded = expandedHabitatDropdown,
+                    onDismissRequest = { expandedHabitatDropdown = false }
+                ) {
+                    habitatOptions.forEach { mapName ->
+                        DropdownMenuItem(
+                            text = { Text(mapName) },
+                            onClick = {
+                                habitat = mapName
+                                expandedHabitatDropdown = false
+                            }
+                        )
+                    }
+                }
+            }
 
             OutlinedTextField(
                 value = dangerLevel,
-                onValueChange = { dangerLevel = it },
+                onValueChange = { dangerLevel = it.filter { ch -> ch.isDigit() }.take(2) },
                 label = { Text("Danger Level (1 - 10)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
