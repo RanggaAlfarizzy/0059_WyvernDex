@@ -8,7 +8,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -16,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.wyverndex.ui.components.WeaponDropdown
 import com.example.wyverndex.ui.theme.*
 import com.example.wyverndex.viewmodel.AuthViewModel
 
@@ -137,22 +137,10 @@ fun RegisterScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    OutlinedTextField(
-                        value = favoriteWeapon,
-                        onValueChange = { favoriteWeapon = it },
-                        label = { Text("Senjata Favorit") },
-                        leadingIcon = {
-                            Icon(imageVector = Icons.Default.Star, contentDescription = "Weapon", tint = WyvernGold)
-                        },
-                        singleLine = true,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = WyvernGold,
-                            unfocusedBorderColor = TextMuted,
-                            focusedLabelColor = WyvernGold,
-                            unfocusedLabelColor = TextMuted,
-                            focusedTextColor = TextWhite,
-                            unfocusedTextColor = TextWhite
-                        ),
+                    WeaponDropdown(
+                        selectedWeapon = favoriteWeapon,
+                        onWeaponSelected = { favoriteWeapon = it },
+                        label = "Senjata Favorit",
                         modifier = Modifier.fillMaxWidth()
                     )
 

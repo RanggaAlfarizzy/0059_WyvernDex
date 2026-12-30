@@ -351,19 +351,10 @@ fun UserFormSheet(
                 }
             }
 
-            OutlinedTextField(
-                value = favoriteWeapon,
-                onValueChange = { favoriteWeapon = it },
-                label = { Text("Senjata Favorit") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = WyvernGold,
-                    unfocusedBorderColor = TextMuted,
-                    focusedLabelColor = WyvernGold,
-                    unfocusedLabelColor = TextMuted,
-                    focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
-                ),
+            WeaponDropdown(
+                selectedWeapon = favoriteWeapon,
+                onWeaponSelected = { favoriteWeapon = it },
+                label = "Senjata Favorit",
                 modifier = Modifier.fillMaxWidth()
             )
 
