@@ -8,7 +8,9 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.wyverndex.ui.theme.TextWhite
 import com.example.wyverndex.ui.theme.WyvernGold
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +38,7 @@ fun SearchTopBar(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Clear Search",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = Color.LightGray
                     )
                 }
             }
@@ -47,7 +49,14 @@ fun SearchTopBar(
             focusedBorderColor = WyvernGold,
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
             focusedLeadingIconColor = WyvernGold,
-            unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant
+            unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            focusedTextColor = TextWhite,
+            unfocusedTextColor = TextWhite,
+            cursorColor = WyvernGold,
+            focusedPlaceholderColor = Color.LightGray,
+            unfocusedPlaceholderColor = Color.LightGray,
+            focusedTrailingIconColor = WyvernGold,
+            unfocusedTrailingIconColor = Color.LightGray
         ),
         modifier = modifier
             .fillMaxWidth()

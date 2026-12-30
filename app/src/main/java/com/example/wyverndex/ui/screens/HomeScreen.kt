@@ -17,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.wyverndex.model.GameSeriesDto
@@ -81,7 +82,9 @@ fun HomeScreen(
                             label = { Text("Semua") },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = WyvernGold,
-                                selectedLabelColor = DarkSlateSurface
+                                selectedLabelColor = DarkSlateSurface,
+                                containerColor = DarkSlateCard,
+                                labelColor = Color.LightGray
                             )
                         )
                     }
@@ -92,7 +95,9 @@ fun HomeScreen(
                             label = { Text(series.title) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = WyvernGold,
-                                selectedLabelColor = DarkSlateSurface
+                                selectedLabelColor = DarkSlateSurface,
+                                containerColor = DarkSlateCard,
+                                labelColor = Color.LightGray
                             )
                         )
                     }
@@ -227,7 +232,7 @@ fun MonsterCard(
                     )
                     if (!monster.series_title.isNullOrBlank()) {
                         Text(
-                            text = monster.series_title!!,
+                            text = monster.series_title,
                             style = MaterialTheme.typography.bodySmall,
                             color = TextMuted
                         )
@@ -349,7 +354,7 @@ fun MonsterFormSheet(
                         focusedTextColor = TextWhite,
                         unfocusedTextColor = TextWhite
                     ),
-                    modifier = Modifier.fillMaxWidth().menuAnchor()
+                    modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
                 )
                 ExposedDropdownMenu(
                     expanded = expandedSeriesDropdown,
