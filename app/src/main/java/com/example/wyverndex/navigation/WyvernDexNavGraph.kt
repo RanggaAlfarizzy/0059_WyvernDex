@@ -62,6 +62,9 @@ fun WyvernDexNavGraph(
                             launchSingleTop = true
                             restoreState = true
                         }
+                    },
+                    onReselect = { route ->
+                        navController.popBackStack(route, inclusive = false)
                     }
                 )
             }
@@ -138,7 +141,8 @@ fun WyvernDexNavGraph(
             composable(Screen.HuntLog.route) {
                 HuntLogScreen(
                     viewModel = huntLogViewModel,
-                    role = role
+                    role = role,
+                    onBack = { navController.popBackStack() }
                 )
             }
 
@@ -152,6 +156,9 @@ fun WyvernDexNavGraph(
                 ProfileScreen(
                     userViewModel = userViewModel,
                     authViewModel = authViewModel,
+                    onNavigateToHuntLog = {
+                        navController.navigate(Screen.HuntLog.route)
+                    },
                     onLoggedOut = {
                         navController.navigate(Screen.Login.route) {
                             popUpTo(0) { inclusive = true }

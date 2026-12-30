@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,6 +23,7 @@ import com.example.wyverndex.viewmodel.UserViewModel
 fun ProfileScreen(
     userViewModel: UserViewModel,
     authViewModel: AuthViewModel,
+    onNavigateToHuntLog: () -> Unit,
     onLoggedOut: () -> Unit
 ) {
     val uiState by userViewModel.uiState.collectAsState()
@@ -132,6 +134,18 @@ fun ProfileScreen(
                             Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = DarkSlateSurface)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(text = "Edit Profil", color = DarkSlateSurface, style = MaterialTheme.typography.titleMedium)
+                        }
+
+                        if (user.role == "ADMIN") {
+                            Button(
+                                onClick = onNavigateToHuntLog,
+                                colors = ButtonDefaults.buttonColors(containerColor = WyvernGold),
+                                modifier = Modifier.fillMaxWidth().height(50.dp)
+                            ) {
+                                Icon(imageVector = Icons.Default.Book, contentDescription = "Pantau Jurnal Berburu", tint = DarkSlateSurface)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(text = "Pantau Jurnal Berburu", color = DarkSlateSurface, style = MaterialTheme.typography.titleMedium)
+                            }
                         }
 
                         Button(

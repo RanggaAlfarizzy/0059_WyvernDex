@@ -21,7 +21,8 @@ data class NavigationItem(
 fun WyvernDexBottomBar(
     currentRoute: String?,
     role: String?,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    onReselect: (String) -> Unit = {}
 ) {
     val items = if (role == "ADMIN") {
         listOf(
@@ -47,7 +48,13 @@ fun WyvernDexBottomBar(
             val selected = currentRoute == item.route
             NavigationBarItem(
                 selected = selected,
-                onClick = { onNavigate(item.route) },
+                onClick = {
+                    if (selected) {
+                        onReselect(item.route)
+                    } else {
+                        onNavigate(item.route)
+                    }
+                },
                 icon = {
                     Icon(
                         imageVector = item.icon,

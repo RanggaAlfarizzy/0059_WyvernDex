@@ -317,13 +317,16 @@ fun MonsterFormSheet(
     val selectedSeriesTitle = seriesList.find { it.id == selectedSeriesId }?.title.orEmpty()
     val habitatOptions = remember(selectedSeriesTitle) {
         when {
-            selectedSeriesTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands")
-            selectedSeriesTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle")
-            selectedSeriesTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria")
+            selectedSeriesTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands", "Castle Schrade", "Secluded Valley", "Origin Isle", "El Dorado", "Special Arena", "Arena Khusus / Lainnya")
+            selectedSeriesTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle", "Coral Palace", "Infernal Springs", "Yawning Abyss", "Forlorn Arena", "Arena Khusus / Lainnya")
+            selectedSeriesTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria", "Arena Khusus / Lainnya")
             else -> listOf(
                 "Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands",
                 "Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle",
-                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria"
+                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria",
+                "Castle Schrade", "Secluded Valley", "Origin Isle", "El Dorado", "Special Arena",
+                "Coral Palace", "Infernal Springs", "Yawning Abyss", "Forlorn Arena",
+                "Arena Khusus / Lainnya"
             )
         }
     }
@@ -331,13 +334,16 @@ fun MonsterFormSheet(
     LaunchedEffect(selectedSeriesId) {
         val currentTitle = seriesList.find { it.id == selectedSeriesId }?.title.orEmpty()
         val newOptions = when {
-            currentTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands")
-            currentTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle")
-            currentTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria")
+            currentTitle.contains("World", ignoreCase = true) -> listOf("Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands", "Castle Schrade", "Secluded Valley", "Origin Isle", "El Dorado", "Special Arena", "Arena Khusus / Lainnya")
+            currentTitle.contains("Rise", ignoreCase = true) -> listOf("Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle", "Coral Palace", "Infernal Springs", "Yawning Abyss", "Forlorn Arena", "Arena Khusus / Lainnya")
+            currentTitle.contains("Wilds", ignoreCase = true) -> listOf("Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria", "Arena Khusus / Lainnya")
             else -> listOf(
                 "Ancient Forest", "Wildspire Waste", "Coral Highlands", "Rotten Vale", "Elder's Recess", "Hoarfrost Reach", "Guiding Lands",
                 "Shrine Ruins", "Frost Islands", "Sandy Plains", "Flooded Forest", "Lava Caverns", "Citadel", "Jungle",
-                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria"
+                "Windward Plains", "Scarlet Forest", "Oilwell Basin", "Iceshard Cliffs", "Wyveria",
+                "Castle Schrade", "Secluded Valley", "Origin Isle", "El Dorado", "Special Arena",
+                "Coral Palace", "Infernal Springs", "Yawning Abyss", "Forlorn Arena",
+                "Arena Khusus / Lainnya"
             )
         }
         if (habitat !in newOptions) {
