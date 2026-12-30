@@ -292,7 +292,7 @@ fun HuntLogCard(
             }
 
             if (!log.local_proof_image_path.isNullOrBlank()) {
-                val imageFile = File(log.local_proof_image_path!!)
+                val imageFile = File(log.local_proof_image_path)
                 if (imageFile.exists()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Card(
@@ -340,7 +340,7 @@ fun HuntLogFormSheet(
     val context = LocalContext.current
 
     var selectedMonsterId by remember { mutableStateOf(log?.monster_id ?: monsters.firstOrNull()?.id ?: 1) }
-    var weaponUsed by remember { mutableStateOf(log?.weapon_used ?: "") }
+    var weaponUsed by remember { mutableStateOf(log?.weapon_used ?: "Great Sword") }
     var clearTime by remember { mutableStateOf(log?.clear_time ?: "15:00") }
     var huntStatus by remember { mutableStateOf(log?.hunt_status ?: "SLAYED") }
     var strategyNotes by remember { mutableStateOf(log?.strategy_notes ?: "") }
@@ -422,19 +422,10 @@ fun HuntLogFormSheet(
                 }
             }
 
-            OutlinedTextField(
-                value = weaponUsed,
-                onValueChange = { weaponUsed = it },
-                label = { Text("Senjata yang Digunakan (Cth: Great Sword)") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = WyvernGold,
-                    unfocusedBorderColor = TextMuted,
-                    focusedLabelColor = WyvernGold,
-                    unfocusedLabelColor = TextMuted,
-                    focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
-                ),
+            WeaponDropdown(
+                selectedWeapon = weaponUsed,
+                onWeaponSelected = { weaponUsed = it },
+                label = "Senjata yang Digunakan",
                 modifier = Modifier.fillMaxWidth()
             )
 

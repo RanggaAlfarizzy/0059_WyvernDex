@@ -236,7 +236,7 @@ fun LoadoutFormSheet(
 ) {
     var selectedMonsterId by remember { mutableStateOf(loadout?.monster_id ?: monsters.firstOrNull()?.id ?: 1) }
     var loadoutName by remember { mutableStateOf(loadout?.loadout_name ?: "") }
-    var recommendedWeapon by remember { mutableStateOf(loadout?.recommended_weapon ?: "") }
+    var recommendedWeapon by remember { mutableStateOf(loadout?.recommended_weapon ?: "Great Sword") }
     var itemPouchList by remember { mutableStateOf(loadout?.item_pouch_list ?: "") }
     var canteenFoodBuff by remember { mutableStateOf(loadout?.canteen_food_buff ?: "") }
     var validationError by remember { mutableStateOf<String?>(null) }
@@ -319,19 +319,10 @@ fun LoadoutFormSheet(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            OutlinedTextField(
-                value = recommendedWeapon,
-                onValueChange = { recommendedWeapon = it },
-                label = { Text("Senjata yang Direkomendasikan") },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = WyvernGold,
-                    unfocusedBorderColor = TextMuted,
-                    focusedLabelColor = WyvernGold,
-                    unfocusedLabelColor = TextMuted,
-                    focusedTextColor = TextWhite,
-                    unfocusedTextColor = TextWhite
-                ),
+            WeaponDropdown(
+                selectedWeapon = recommendedWeapon,
+                onWeaponSelected = { recommendedWeapon = it },
+                label = "Senjata yang Direkomendasikan",
                 modifier = Modifier.fillMaxWidth()
             )
 
