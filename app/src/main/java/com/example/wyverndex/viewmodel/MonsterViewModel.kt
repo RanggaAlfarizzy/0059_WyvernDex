@@ -49,7 +49,10 @@ class MonsterViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             val seriesResult = repository.getSeries()
-            val monstersResult = repository.getMonsters()
+            val monstersResult = repository.getMonsters(
+                search = _uiState.value.searchQuery.ifBlank { null },
+                seriesId = _uiState.value.selectedSeriesId
+            )
 
             val series = seriesResult.getOrNull() ?: emptyList()
             val monsters = monstersResult.getOrNull() ?: emptyList()
